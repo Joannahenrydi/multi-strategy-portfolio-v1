@@ -135,6 +135,16 @@ def risk_and_tail_attribution(daily: pd.DataFrame, period: str) -> tuple[list[di
     return rows, summary
 
 
+def markdown_table(frame: pd.DataFrame) -> str:
+    """Render a small report table without an optional third-party formatter."""
+    columns = [str(column) for column in frame.columns]
+    rows = [[str(value) for value in row] for row in frame.itertuples(index=False, name=None)]
+    header = "| " + " | ".join(columns) + " |"
+    separator = "| " + " | ".join("---" for _ in columns) + " |"
+    body = ["| " + " | ".join(row) + " |" for row in rows]
+    return "\n".join([header, separator, *body])
+
+
 def write_report(
     output: Path,
     comparison: pd.DataFrame,
@@ -168,11 +178,11 @@ Momentum v1 are allocated 50/50, reset monthly and consolidated at ETF level bef
 
 ## Historical results
 
-{display.to_markdown(index=False)}
+{markdown_table(display)}
 
 ## Development risk and tail attribution
 
-{development_risk.to_markdown(index=False)}
+{markdown_table(development_risk)}
 
 The risk table decomposes actual time-varying sleeve contributions plus costs. Component ES is a
 descriptive v1 diagnostic and does not alter portfolio weights.
