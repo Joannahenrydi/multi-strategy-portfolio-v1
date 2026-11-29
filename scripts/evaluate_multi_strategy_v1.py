@@ -189,7 +189,7 @@ descriptive v1 diagnostic and does not alter portfolio weights.
 
 ## Implementation diagnostics
 
-{implementation.to_markdown(index=False)}
+{markdown_table(implementation)}
 
 ## Interpretation
 
