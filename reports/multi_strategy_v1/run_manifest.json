@@ -1,0 +1,21 @@
+{
+  "protocol_sha256": "ac9ecfb8c4c73ee8110f40eafe56776069b89f88fc139f7c7387e758f25205bf",
+  "source_data_sha256": "82347fef112a5f04dc2b5accf947f362eefe1a0a89f1c59bf143a369ab63e32e",
+  "source_commits": {
+    "tsmom_v33_t1": "0523a1a",
+    "dual_momentum_v1": "98d1ff2"
+  },
+  "capital_config": {
+    "tsmom_capital_weight": 0.5,
+    "dual_capital_weight": 0.5,
+    "volatility_window": 60,
+    "nav": 100000.0
+  },
+  "unified_cost_stresses_bps": [
+    5,
+    10,
+    20
+  ],
+  "train_fixed_dual_scale": 0.5318331616509402,
+  "orders_allowed": false
+}

@@ -1,0 +1,11 @@
+{
+  "status": "V1_BASELINE_COMPLETE_PROSPECTIVE_REQUIRED",
+  "accounting_reconciled": true,
+  "orders_allowed": false,
+  "independent_oos_claim": false,
+  "test_2021_2024_loaded": false,
+  "source_commits": {
+    "tsmom_v33_t1": "0523a1a",
+    "dual_momentum_v1": "98d1ff2"
+  }
+}
