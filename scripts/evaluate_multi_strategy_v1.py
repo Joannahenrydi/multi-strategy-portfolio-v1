@@ -162,7 +162,9 @@ def write_report(
     for column in ("cagr", "max_drawdown", "annual_volatility"):
         display[column] = display[column].map(lambda value: f"{value:.2%}")
     for column in ("sharpe", "calmar", "annual_turnover"):
-        display[column] = display[column].map(lambda value: f"{value:.3f}")
+        display[column] = display[column].map(
+            lambda value: "N/A" if pd.isna(value) else f"{value:.3f}"
+        )
     development_risk = risk.loc[
         risk.period.eq("reused_development"),
         ["component", "variance_contribution_share", "component_es_share"],
