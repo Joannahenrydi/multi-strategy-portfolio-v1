@@ -157,9 +157,13 @@ def run_consolidated_portfolio(
                 + next_dual.sub(drifted_dual).abs().sum()
             )
             valid_cost = adv.loc[session].gt(0) & daily_volatility.loc[session].notna()
-            blocked = desired.sub(drifted).abs().gt(1e-14) & ~valid_cost
+            requested_trade = desired.sub(drifted).abs().gt(1e-14)
+            blocked = requested_trade & ~valid_cost
             target = desired.copy()
-            target.loc[blocked] = drifted.loc[blocked]
+            # Preserve holdings exactly wherever a trade cannot be priced.  This
+            # also removes sub-machine-precision deltas that estimate_costs
+            # correctly refuses to price against zero ADV.
+            target.loc[~valid_cost] = drifted.loc[~valid_cost]
             blocked_names = int(blocked.sum())
             turnover = float(target.sub(drifted).abs().sum())
             netting_savings = max(0.0, naive_turnover - turnover)

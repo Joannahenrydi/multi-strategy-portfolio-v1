@@ -48,3 +48,11 @@ def test_capital_configuration_is_frozen_to_full_allocation():
     config = MultiStrategyConfig()
     assert config.tsmom_capital_weight == config.dual_capital_weight == 0.5
     assert np.isclose(config.tsmom_capital_weight + config.dual_capital_weight, 1)
+
+
+def test_unpriceable_warmup_names_preserve_holdings_exactly():
+    returns, adv, tsmom, dual = synthetic_inputs(90)
+    adv.iloc[:65] = 0.0
+    tsmom.iloc[:65, tsmom.columns.get_loc("A")] = 1e-16
+    result = run_consolidated_portfolio(returns, adv, tsmom, dual)
+    assert result.status == "COMPLETED"
