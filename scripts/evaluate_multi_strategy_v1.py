@@ -49,7 +49,9 @@ def metrics(returns: pd.Series, turnover: pd.Series, bil: pd.Series) -> dict:
         calmar=(values["cagr"] / abs(values["max_drawdown"])
                 if values["max_drawdown"] < 0 else np.nan),
         excess_cagr=float(values["cagr"] - bil_values["cagr"]),
-        annual_turnover=float(turnover.fillna(0).sum() / years),
+        annual_turnover=(
+            float(turnover.fillna(0).sum() / years) if turnover.notna().any() else np.nan
+        ),
         worst_month=float(monthly.min()),
         worst_year=float(yearly.min()),
     )
@@ -352,6 +354,14 @@ def main(source: Path, output: Path) -> None:
     risk_table.to_csv(output / "risk_contribution_and_ces.csv", index=False)
     tail_table.to_csv(output / "tail_diagnostics.csv", index=False)
     implementation_table.to_csv(output / "implementation_diagnostics.csv", index=False)
+    pd.DataFrame({
+        "tsmom_v33_t1": tsmom_result.daily.net_return,
+        "dual_momentum_v1": dual_daily.net_return,
+        "multi_50_50_5bps": runs["multi_50_50_5bps"].daily.net_return,
+        "multi_50_50_10bps": runs["multi_50_50_10bps"].daily.net_return,
+        "multi_50_50_20bps": runs["multi_50_50_20bps"].daily.net_return,
+        "bil": bil,
+    }).to_csv(output / "strategy_returns_daily.csv")
     pd.DataFrame([
         {"horizon": horizon, **artifact} for horizon, artifact in calibrations.items()
     ]).to_csv(output / "tsmom_train_calibration.csv", index=False)
