@@ -12,6 +12,23 @@ The implementation and accounting checks passed. This is a credible portfolio ba
 independent alpha result and not permission to trade. Every disclosed interval was already used in
 research; `orders_allowed=false` and 2021–2024 were not loaded.
 
+## Prospective configuration is now sealed
+
+Historical optimization ended on **2026-12-06**. The unchanged v1 configuration now has a formal,
+append-only forward protocol:
+
+- observations begin strictly after the freeze date;
+- 63/126 sessions are descriptive checkpoints only;
+- the first formal decision requires at least 252 new sessions;
+- 5 bps baseline and 10/20 bps cost stresses remain mandatory;
+- no weight, universe, signal, risk rule or optimizer can be changed in response to the curve;
+- a failed validation is published as a failure rather than repaired on the same data.
+
+The rules are in
+[`docs/PROSPECTIVE_VALIDATION_PROTOCOL.md`](docs/PROSPECTIVE_VALIDATION_PROTOCOL.md), with the
+canonical configuration in [`config/prospective_v1.json`](config/prospective_v1.json). Run
+`python -m scripts.verify_prospective_freeze` before processing any future observation.
+
 ## Reused development evidence (2017–2020)
 
 | Strategy | CAGR | Sharpe | Max DD | Calmar |
@@ -49,6 +66,7 @@ but also ran at lower realized volatility (6.88% versus 8.36%), so it is not a s
 ```bash
 python -m scripts.evaluate_multi_strategy_v1 --source /path/to/etf_daily.csv
 python -m scripts.plot_multi_strategy_v1
+python -m scripts.verify_prospective_freeze
 pytest -q
 ruff check backtest portfolio strategies scripts tests
 ```

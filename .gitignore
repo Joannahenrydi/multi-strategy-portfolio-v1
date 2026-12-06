@@ -6,3 +6,5 @@ output/
 *.pyc
 inputs/
 multistrategy/
+prospective/observations/*
+!prospective/observations/.gitkeep

@@ -9,3 +9,10 @@
   deterministic Markdown formatter; it was frozen before the full evaluation was rerun.
 
 Neither correction changes a signal, period, capital weight, cost parameter or decision rule.
+
+## 2026-12-06 prospective freeze
+
+The published v1 result commit `4cc2240` was not re-evaluated or optimized. A machine-readable
+configuration, file-digest guard, append-only checkpoint ledger and 252-session prospective
+decision rule were added. This maintenance changes research governance only; it does not alter a
+historical position or result.

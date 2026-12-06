@@ -3,6 +3,7 @@ import pandas as pd
 
 from backtest.multi_strategy import MultiStrategyConfig, run_consolidated_portfolio
 from portfolio.optimizer import PortfolioCosts
+from scripts.verify_prospective_freeze import verify
 
 
 def synthetic_inputs(periods=90):
@@ -56,3 +57,7 @@ def test_unpriceable_warmup_names_preserve_holdings_exactly():
     tsmom.iloc[:65, tsmom.columns.get_loc("A")] = 1e-16
     result = run_consolidated_portfolio(returns, adv, tsmom, dual)
     assert result.status == "COMPLETED"
+
+
+def test_prospective_configuration_digest_is_frozen():
+    assert verify() == []

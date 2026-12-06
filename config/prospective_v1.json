@@ -1,0 +1,52 @@
+{
+  "status": "FROZEN_PENDING_PROSPECTIVE_OBSERVATIONS",
+  "freeze_date": "2026-12-06",
+  "freeze_timezone": "Asia/Hong_Kong",
+  "prospective_start_rule": "first eligible market session strictly after 2026-12-06",
+  "historical_result_commit": "4cc2240",
+  "source_commits": {
+    "tsmom_v33_t1": "0523a1a",
+    "dual_momentum_v1": "98d1ff2"
+  },
+  "capital_allocation": {
+    "tsmom": 0.5,
+    "dual_momentum": 0.5,
+    "reset_frequency": "calendar_month_end_decision_next_session_close_execution",
+    "between_reset_behavior": "capital_weights_drift_with_gross_sleeve_returns"
+  },
+  "portfolio_constraints": {
+    "maximum_gross": 1.0,
+    "leverage_allowed": false,
+    "portfolio_volatility_target": null,
+    "portfolio_drawdown_overlay": null,
+    "risk_budget_optimizer": null
+  },
+  "execution": {
+    "underlying_etf_netting": true,
+    "decision_to_execution_lag_sessions": 1,
+    "baseline_one_way_cost_bps": 5,
+    "mandatory_cost_stress_bps": [10, 20],
+    "square_root_impact_coefficient": 0.1,
+    "annual_short_borrow_proxy": 0.01
+  },
+  "checkpoints": {
+    "descriptive_only_sessions": [63, 126],
+    "first_formal_decision_sessions": 252,
+    "interim_decisions_allowed": false
+  },
+  "formal_survival_gates": {
+    "baseline_net_cumulative_return_strictly_positive": true,
+    "baseline_annualized_sharpe_strictly_positive": true,
+    "twenty_bps_net_cumulative_return_strictly_positive": true,
+    "accounting_reconciliation_required": true,
+    "maximum_gross_tolerance": 1.0000001,
+    "configuration_digest_required": true
+  },
+  "decision_labels": {
+    "insufficient_observations": "PROSPECTIVE_VALIDATION_INCOMPLETE",
+    "all_gates_pass": "PROSPECTIVE_VALIDATION_SURVIVED",
+    "any_gate_fails": "PROSPECTIVE_VALIDATION_FAILED_KEEP_FROZEN"
+  },
+  "orders_allowed": false,
+  "parameter_changes_allowed": false
+}

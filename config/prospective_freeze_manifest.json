@@ -1,0 +1,20 @@
+{
+  "manifest_version": 1,
+  "frozen_on": "2026-12-06",
+  "historical_result_commit": "4cc2240",
+  "critical_files": {
+    "config/prospective_v1.json": "232b4bed0a39bbbcc02ee58e537484e9a4ec07587e74852aaadbe3935e493f70",
+    "docs/MULTI_STRATEGY_V1_PROTOCOL.md": "ac9ecfb8c4c73ee8110f40eafe56776069b89f88fc139f7c7387e758f25205bf",
+    "docs/PROSPECTIVE_VALIDATION_PROTOCOL.md": "23c399c0cc1067386a1cae0a2374a963f9ec766ea86c5fd2ab835f3cc65a2387",
+    "backtest/cross_asset.py": "c26048e0f647fbae53be64d7fe28b95f9b6853ab335fbb648fdff614dd9cbd9c",
+    "backtest/cross_asset_budget.py": "b657113ae8863f5b03bd2ca578784453b4df92f6925e9c5403355a3eabaf739c",
+    "backtest/engine.py": "6bc7874d43fa4fc693dff726aafd6b8dda408735a003d20e80ae584c9d2afa8a",
+    "backtest/multi_strategy.py": "a07cbead11079b442a6a242510579708fc5c14051c22e4cf2281245dd0222c40",
+    "portfolio/optimizer.py": "bad7b9be0fd29ac7023003cbbaae9e380f29a12ff8ec30adf1ce1d9002fa41fe",
+    "strategies/dual_momentum_v1.py": "266c3b2c83e569555b1f87058078c3fecb6ab692c4600c6e839931cb63a1d13c",
+    "strategies/tsmom_v33_t1.py": "6df75ffe632010a5210e6f3782b6e40dfbeac313cb5e08b38edc3ada11d1dad9",
+    "strategies/universe.py": "b8b86895607245d1d045917b43c79eeed16db9dbb5f14ba8cc5123a1e38ff75d",
+    "scripts/evaluate_multi_strategy_v1.py": "9b8a49f7150684ec467c2f674a80d322b30c7ae595bfc471f0065bff53f533b0",
+    "scripts/verify_prospective_freeze.py": "91d424afeb93aacfda3a3fa1f7e8220776037db87e3a57874c4aa7051610dca1"
+  }
+}
