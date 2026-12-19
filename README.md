@@ -1,4 +1,14 @@
-# Multi-Strategy Portfolio v1
+# Portfolio construction | Combining two momentum strategies
+
+**How much drawdown did a 50/50 allocation avoid relative to dual momentum?**
+
+On reused 2017–2020 data, maximum drawdown was **10.35%** for the consolidated portfolio, **17.28%** for dual momentum and **7.33%** for trend. Raising costs from 5 to 20 bps reduced portfolio Sharpe from **0.945 to 0.885**.
+
+**Decision** — Keep weights frozen. The first formal forward assessment requires at least 252 new sessions.
+
+[Reproduce the study](#reproduce) · [Research portfolio](https://github.com/Joannahenrydi)
+
+![Equity and drawdown on reused development data](reports/multi_strategy_v1/figures/development_equity_and_drawdown.png)
 
 Frozen 50/50 portfolio-construction research combining Defensive TSMOM v33 T1 and Cross-Asset
 Dual Momentum v1. The source signals are unchanged. ETF holdings are consolidated before trading
@@ -57,7 +67,7 @@ but also ran at lower realized volatility (6.88% versus 8.36%), so it is not a s
   positions were effectively absent. Portfolio improvement came mainly from risk scaling, not from
   large execution-netting benefits or a new independent alpha source.
 
-![Development equity and drawdown](reports/multi_strategy_v1/figures/development_equity_and_drawdown.png)
+
 
 ![Development risk and tail](reports/multi_strategy_v1/figures/development_risk_and_tail.png)
 
