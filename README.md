@@ -14,6 +14,10 @@ Frozen 50/50 portfolio-construction research combining Defensive TSMOM v33 T1 an
 Dual Momentum v1. The source signals are unchanged. ETF holdings are consolidated before trading
 so common and opposing orders are netted and costed once.
 
+## [Did optimization beat a fixed mix?](reports/allocation_study/README.md)
+
+Minimum variance matched a static 90/10 allocation on all 1,007 development days. Risk parity brought the trend share of variance from 24.5% to 52.5%. This diagnostic leaves the frozen prospective baseline unchanged.
+
 ## Decision
 
 `V1_BASELINE_COMPLETE_PROSPECTIVE_REQUIRED`
