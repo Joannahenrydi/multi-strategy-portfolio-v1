@@ -1,5 +1,7 @@
 # Portfolio construction | Combining two momentum strategies
 
+**[Validation audit · Consolidated 50/50](validation/README.md)** — Reused validation Sharpe 0.945 (95% block interval 0.110 to 1.966). No independent OOS observation is claimed.
+
 **How much drawdown did a 50/50 allocation avoid relative to dual momentum?**
 
 On reused 2017–2020 data, maximum drawdown was **10.35%** for the consolidated portfolio, **17.28%** for dual momentum and **7.33%** for trend. Raising costs from 5 to 20 bps reduced portfolio Sharpe from **0.945 to 0.885**.

@@ -1,0 +1,16 @@
+{
+  "project": "multi-strategy-portfolio-v1",
+  "source": "https://github.com/Joannahenrydi/multi-strategy-portfolio-v1/tree/c79cebcde5ab5f5a8190802d32f4b89f2a4fa7e0",
+  "ledger": "../reports/multi_strategy_v1/multi_50_50_5bps_daily.csv",
+  "original": "reports/multi_strategy_v1/multi_50_50_5bps_daily.csv",
+  "parent": "c79cebcde5ab5f5a8190802d32f4b89f2a4fa7e0",
+  "benchmark": "BIL",
+  "bil_source": "c79cebcde5ab5f5a8190802d32f4b89f2a4fa7e0",
+  "start": 2008,
+  "validation": 2017,
+  "last": 2020,
+  "hashes": {
+    "../reports/multi_strategy_v1/multi_50_50_5bps_daily.csv": "dca076a5a0bc2b39e0cc92dfe0335a96053170fef9853c71e1d1e1283cad7edd",
+    "context.csv": "c8f3c20e56974f2fca14d4e08e0e039849ca1cd80a73fee25a2f6ec92688a9fd"
+  }
+}
